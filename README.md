@@ -84,6 +84,18 @@ Each choice and the alternatives considered are in the [technology comparison](d
 cmd/server/       Shared entry point for API and worker modes
 cmd/solverctl/    Command-line entry point for solver experiments
 internal/solver/  Scheduling logic and unit tests, independent of HTTP and storage
+internal/httpapi/ HTTP routing and health checks
+internal/auth/    Authentication
+internal/catalog/ Reference data and imports
+internal/constraints/ Scheduling rules and preferences
+internal/scheduling/  Timetable generation and publication
+internal/confirmation/ Teacher confirmation
+internal/enrollment/ Student enrollment
+internal/booking/ Room booking and maps
+migrations/       Database migrations
+api/              OpenAPI contract
+web/              Frontend
+testdata/         Test fixtures
 tests/            Shared test resources
 docs/             Requirements, architecture and evaluation plan
 diagrams/src/     Editable draw.io diagrams
@@ -106,10 +118,11 @@ go run ./cmd/server --help
 go run ./cmd/solverctl --help
 ```
 
-The build writes both executables to `bin/`. The commands currently provide
-usage help only. Invoking `server api`, `server worker` or `solverctl solve`
-returns an error until the corresponding functionality is implemented.
-No database is required for the current tests.
+The build writes both executables to `bin/`. Start the API with
+`go run ./cmd/server` or `go run ./cmd/server api`. In another terminal, run
+`curl -i http://localhost:8080/healthz` to check for HTTP 200.
+The health check requires no database. Worker mode and `solverctl solve`
+are still placeholders.
 
 ## Project management
 
