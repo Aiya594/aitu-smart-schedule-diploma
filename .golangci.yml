@@ -1,0 +1,25 @@
+version: "2"
+
+linters:
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        solver:
+          files:
+            - "**/internal/solver/*.go"
+            - "**/internal/solver/**/*.go"
+          deny:
+            - pkg: "net/http"
+              desc: Keep HTTP handling in internal/httpapi.
+            - pkg: "database/sql"
+              desc: Pass scheduling data to the solver in memory.
+            - pkg: "github.com/jackc/pgx"
+              desc: Keep PostgreSQL access outside the solver.
+            - pkg: "github.com/lib/pq"
+              desc: Keep PostgreSQL access outside the solver.
+            - pkg: "gorm.io/"
+              desc: Keep database access outside the solver.
+            - pkg: "github.com/Aiya594/aitu-smart-schedule-diploma/internal/httpapi"
+              desc: The HTTP layer must not be a solver dependency.

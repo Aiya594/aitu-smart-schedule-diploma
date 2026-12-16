@@ -14,7 +14,7 @@ import (
 
 func main() {
 	flag.Usage = func() {
-		fmt.Fprintln(flag.CommandLine.Output(), "Usage: server [api|worker] (default: api)")
+		_, _ = fmt.Fprintln(flag.CommandLine.Output(), "Usage: server [api|worker] (default: api)")
 	}
 	flag.Parse()
 	mode := flag.Arg(0)
