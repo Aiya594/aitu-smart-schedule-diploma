@@ -9,7 +9,7 @@ import (
 
 func main() {
 	flag.Usage = func() {
-		fmt.Fprintln(flag.CommandLine.Output(), "Usage: solverctl solve [options]")
+		_, _ = fmt.Fprintln(flag.CommandLine.Output(), "Usage: solverctl solve [options]")
 	}
 	flag.Parse()
 	if flag.Arg(0) != "solve" {
