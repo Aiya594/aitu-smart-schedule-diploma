@@ -1,0 +1,35 @@
+{
+  "grid": { "days": 5, "pairsPerDay": 6 },
+  "courses": [
+    { "id": "DB", "name": "Databases", "mandatoryFor": ["SE-2301"] }
+  ],
+  "streams": [
+    {
+      "id": "DB-02",
+      "courseId": "DB",
+      "teacherId": "T-0031",
+      "size": 30,
+      "cohorts": ["SE-2301"],
+      "sessions": [
+        { "id": "DB-02-lab", "type": "lab", "durationPairs": 2, "roomType": "computer", "perWeek": 2 }
+      ]
+    }
+  ],
+  "teachers": [
+    {
+      "id": "T-0031",
+      "unavailable": [[0, 1], [0, 2]],
+      "preferences": [
+        { "slot": [1, 1], "weight": 3 },
+        { "slot": [4, 5], "weight": 1, "avoid": true }
+      ]
+    }
+  ],
+  "rooms": [
+    { "id": "C1.2.218", "type": "computer", "capacity": 30 }
+  ],
+  "weights": { "w1": 3, "w2": 2, "w3": 1, "w4": 2, "w5": 1 },
+  "fixed": [
+    { "sessionId": "DB-02-lab", "occurrence": 0, "slot": [1, 1], "roomId": "C1.2.218" }
+  ]
+}
