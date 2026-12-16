@@ -4,7 +4,7 @@ Development of a Web Platform for Planning Academic Streams with a Module for Se
 
 AITU Smart Schedule is a diploma project at Astana IT University. It is a web platform that generates a university timetable automatically, explains in plain language why a timetable cannot be built, lets teachers confirm their timetable, lets students enroll in streams without clashes, and lets all users book free rooms on a floor map.
 
-**Status:** The analysis and design documents are in [`docs/`](docs/). Code has not been written yet; development starts with the scheduling algorithm in November 2026.
+**Status:** Development has started with the Go project skeleton and weekly scheduling grid. See [the design documents](docs/) for the planned features.
 
 ## Team
 
@@ -74,58 +74,42 @@ Each choice and the alternatives considered are in the [technology comparison](d
 | 08 | [UX prototype and API examples](docs/08-ux-prototype.md) | Six key user scenarios with mock-ups in [Figma](https://www.figma.com/design/wPqTQwWE7WJQ4iXm5mzazp); API, infeasibility report and `solverctl` examples |
 | 09 | [Verification and evaluation plan](docs/09-verification-plan.md) | Test levels, test data, metrics, measurement conditions, baselines (CP-SAT, ITC-2007, ablation), experiments E1-E7 |
 | 11 | [Supervisor feedback](docs/11-supervisor-feedback.md) | Supervisor's comments, decisions and resulting changes; open questions |
-| — | [Diagram sources](docs/diagrams/src/) | Editable draw.io SVG sources of all diagrams (`.drawio.svg`, UML); they render as images on GitHub |
+| — | [Diagram sources](diagrams/src/) | Editable draw.io SVG sources of all diagrams (`.drawio.svg`, UML); they render as images on GitHub |
 | — | [Questionnaire for scheduling staff](docs/questionnaire/questions.md) | Survey on the current timetabling process (in Russian) |
 | — | [Articles](docs/articles/) | Full texts of the papers used in the literature review |
 
 ## Repository structure
 
-```
-.
-├── README.md
-├── docs/
-│   ├── 01-proposal.md
-│   ├── 02-lit_review.md
-│   ├── 03-existing_system_comparison.md
-│   ├── 04-technology-comparison.md
-│   ├── 05-requirements.md
-│   ├── 06-project-management.md
-│   ├── 07-architecture.md
-│   ├── 08-ux-prototype.md
-│   ├── 09-verification-plan.md
-│   ├── 11-supervisor-feedback.md
-│   ├── diagrams/
-│   │   └── src/      # editable draw.io SVG diagrams (.drawio.svg)
-│   ├── questionnaire/
-│   └── articles/
+```text
+cmd/server/       Shared entry point for API and worker modes
+cmd/solverctl/    Command-line entry point for solver experiments
+internal/solver/  Scheduling logic and unit tests, independent of HTTP and storage
+tests/            Shared test resources
+docs/             Requirements, architecture and evaluation plan
+diagrams/src/     Editable draw.io diagrams
+go.mod            Go module definition
 ```
 
-UX mock-ups are kept in Figma, not in the repository: [AITU Smart Schedule - UX prototype](https://www.figma.com/design/wPqTQwWE7WJQ4iXm5mzazp).
-
-Source code, database migrations, the API contract, deployment files and test data will be added to the repository as development starts.
+Keep unit tests beside the Go files they cover. Add application modules under
+`internal/` as they are implemented. See the [architecture](docs/07-architecture.md)
+for module responsibilities.
 
 ## Setup, execution and testing
 
-Source code is not available yet; development starts in November 2026. This section will be extended with build, run and test instructions (Docker Compose, Go tests, frontend) as soon as runnable code is added.
+Install Go 1.27 and run these commands from the repository root.
 
-At this stage the repository contains documentation only. It lives in the `docs` branch.
-
-### Get the documentation branch
-
-Clone only the `docs` branch:
-
-```bash
-git clone -b docs https://github.com/Aiya594/aitu-smart-schedule-diploma.git
-cd aitu-smart-schedule-diploma
+```sh
+go build -o bin/ ./cmd/...
+go test ./...
+go vet ./...
+go run ./cmd/server --help
+go run ./cmd/solverctl --help
 ```
 
-Or, if you already have a clone of the repository:
-
-```bash
-git fetch origin docs
-git switch docs        # or: git checkout -b docs origin/docs
-git pull origin docs   # get the latest changes
-```
+The build writes both executables to `bin/`. The commands currently provide
+usage help only. Invoking `server api`, `server worker` or `solverctl solve`
+returns an error until the corresponding functionality is implemented.
+No database is required for the current tests.
 
 ## Project management
 

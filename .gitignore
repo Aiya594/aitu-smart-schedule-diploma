@@ -1,2 +1,7 @@
 config
 .idea
+/bin/
+/server
+/server.exe
+/solverctl
+/solverctl.exe
