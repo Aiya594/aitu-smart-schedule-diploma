@@ -20,9 +20,10 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.mod
       - name: Lint
-        run: |
-          docker run --rm -v "$PWD:/app:ro" -w /app \
-            golangci/golangci-lint:v2.16.0 golangci-lint run ./...
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+          args: ./...
       - name: Test with race detector
         run: go test -race ./...
       - name: Build
