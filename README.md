@@ -108,6 +108,30 @@ for module responsibilities.
 
 ## Setup, execution and testing
 
+### Local development with Docker Compose
+
+Run `docker compose up` from the repository root with Docker running.
+Compose starts PostgreSQL 18 and the Go API without a local Go installation
+or a `.env` file. Allow time for the first build, then check
+`http://localhost:8080/healthz` for HTTP 200. The web placeholder is disabled
+unless you enable the `web` profile.
+
+To override local defaults, copy `.env.example` to `.env` before the first
+start. A blank password uses a public development default. PostgreSQL stays
+inside the Compose network and initializes credentials only on an empty
+volume. Run `docker compose down` to stop services and retain the data.
+
+With GNU Make installed, the following shortcuts run through Compose.
+
+| Command | Action |
+|---|---|
+| `make up` | Start in the background and wait for both health checks |
+| `make test` | Run Go tests |
+| `make gen` | Run Go generators with write access to the checkout |
+| `make migrate` | Apply pending Goose SQL migrations or report an empty migrations directory |
+
+### Local Go toolchain
+
 Install Go 1.27 and run these commands from the repository root.
 
 ```sh
