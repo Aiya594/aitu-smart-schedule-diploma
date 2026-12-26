@@ -1,0 +1,17 @@
+{
+  "grid": { "days": 1, "pairsPerDay": 2 },
+  "courses": [
+    {"id": "A", "name": "A", "mandatoryFor": ["A1"]}
+  ],
+  "teachers": [
+    {"id": "TA", "unavailable": [], "preferences": []}
+  ],
+  "rooms": [
+    {"id": "R1", "type": "lab", "capacity": 15}
+  ],
+  "streams": [
+    {"id": "A-01", "courseId": "A", "teacherId": "TA", "size": 20, "cohorts": ["A1"], "sessions": [{"id": "A-lab", "type": "lab", "durationPairs": 2, "roomType": "lab", "perWeek": 1}]}
+  ],
+  "weights": { "w1": 1, "w2": 1, "w3": 1, "w4": 1, "w5": 1 },
+  "fixed": []
+}
