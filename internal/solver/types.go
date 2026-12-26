@@ -93,8 +93,8 @@ type Violation struct {
 }
 
 type InfeasibilityReport struct {
-	Prechecks []Violation `json:"prechecks"`
-	Conflicts []Conflict  `json:"conflicts"`
+	Prechecks []PrecheckError `json:"prechecks"`
+	Conflicts []Conflict      `json:"conflicts"`
 }
 
 type Conflict struct {
