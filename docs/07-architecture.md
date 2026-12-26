@@ -96,7 +96,7 @@ Admin-only booking actions (upload floor plans FR-BOOK-07, cancel any booking FR
 | auth | Login, refresh-token rotation and revocation, password hashing (argon2id), accounts, `GET /me` | FR-AUTH-01…07, NFR-SEC-02, NFR-SEC-03 |
 | catalog | CRUD of reference data; time grid and holidays; XLSX import with per-row report; deletion guard | FR-CAT-01…09 |
 | constraints | Teacher unavailability and preferences, deadlines, objective weights | FR-CON-01…08 |
-| scheduling | Generation runs (enqueue, cancel, store), versions, manual moves, validation before publish, atomic publish into `room_occupancy`, XLSX export | FR-SCH-01…13, FR-SCH-15 |
+| scheduling | Generation runs (enqueue, cancel, store), versions, manual moves, validation before publish, atomic publish into `room_occupation`, XLSX export | FR-SCH-01…13, FR-SCH-15 |
 | confirmation | Options for each teacher, atomic confirm with `PROPOSAL_EXPIRED`, local regeneration jobs, status board, deadline | FR-CONF-01…08 |
 | enrollment | Available streams, atomic seat reservation, clash check, switch, drop, enrollment window, personal timetable, iCal | FR-ENR-01…11 |
 | booking + map | Room availability by interval, search, booking via the exclusion constraint, limits, SVG plan upload and sanitising | FR-BOOK-01…12, NFR-SEC-11 |
@@ -163,10 +163,11 @@ Attributes and database constraints of the key tables are in [04-data-model.draw
 
 - Weekly assignments are expanded into dated `room_occupation` rows when a version is published, so one exclusion constraint protects both lessons and bookings (TC §4 data model, FR-SCH-11).
 - `streams.enrolled` has `CHECK (enrolled <= capacity)` as a second line of defence behind the conditional update (NFR-COR-02).
-- Assignments of one version are unique per room-slot and per teacher-slot (H1, H2 in requirements §5).
+- An assignment is one weekly occurrence of a session. It stores the day and the range of pairs it occupies. Two exclusion constraints reject overlapping pairs in one room (H1) and for one teacher (H2) within a version, so a two-pair lab also protects its second pair.
+- The teacher and duration of an assignment are tied to its session by a foreign key, and its first and last pair must exist in the term's time grid.
 - Deletion of referenced entities is blocked; entities are deactivated instead (FR-CAT-08).
 
-The schema will be written as goose migrations by Aiya at the checkpoint "Database schema, migrations, synthetic data generator" (24.11.2026).
+The first migration is [00001_initial_schema.sql](../migrations/00001_initial_schema.sql). `TestNFR_COR_02_DatabaseConstraints` checks its constraints with raw SQL on PostgreSQL 18. Cohorts are stored as `groups`, `group_id` and `stream_groups`. Teacher options, the audit log, refresh tokens and idempotency keys are not in it yet; they come with the features that use them.
 
 ## 7. Deployment view
 
