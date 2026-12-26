@@ -33,7 +33,7 @@ Out of scope (Won't in this release; listed as requirements so the boundary is e
 | Course | A discipline in the curriculum, for example "Algorithms and Data Structures" |
 | Stream | One offering of a course with one teacher and a seat capacity. A student chooses a stream, which fixes teacher and times. |
 | Session | One weekly class of a stream (lecture, practice or lab), with a duration in pairs and a required room type. A stream with one lecture and two practices has three sessions. |
-| Cohort | Students of one program in one year of study. Mandatory single-stream sessions of a cohort must not overlap (H4). |
+| Cohort | One study group: students of one program and one year of study who follow the same curriculum, for example SE-2301. A program can have several cohorts in one year. Stored in the `groups` table. Mandatory single-stream sessions of a cohort must not overlap (H4). |
 | Slot | One pair on one weekday in the term's time grid, for example "Tuesday, pair 3" |
 | Term | A semester with dates, holidays, time grid, objective weights and an enrollment window |
 | Schedule version | A set of session assignments (session → slot, room) with status draft, review or published |
