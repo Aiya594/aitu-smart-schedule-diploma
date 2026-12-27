@@ -1,0 +1,21 @@
+{
+  "grid": { "days": 1, "pairsPerDay": 2 },
+  "courses": [
+    {"id": "A", "name": "A", "mandatoryFor": ["G"]},
+    {"id": "B", "name": "B", "mandatoryFor": ["G"]}
+  ],
+  "teachers": [
+    {"id": "TA", "unavailable": [], "preferences": []},
+    {"id": "TB", "unavailable": [], "preferences": []}
+  ],
+  "rooms": [
+    {"id": "R1", "type": "lab", "capacity": 20},
+    {"id": "R2", "type": "lab", "capacity": 20}
+  ],
+  "streams": [
+    {"id": "A-01", "courseId": "A", "teacherId": "TA", "size": 20, "cohorts": ["G"], "sessions": [{"id": "A-lab", "type": "lab", "durationPairs": 2, "roomType": "lab", "perWeek": 1}]},
+    {"id": "B-01", "courseId": "B", "teacherId": "TB", "size": 20, "cohorts": ["G"], "sessions": [{"id": "B-lab", "type": "lab", "durationPairs": 1, "roomType": "lab", "perWeek": 1}]}
+  ],
+  "weights": { "w1": 1, "w2": 1, "w3": 1, "w4": 1, "w5": 1 },
+  "fixed": []
+}
