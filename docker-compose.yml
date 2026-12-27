@@ -39,6 +39,16 @@ services:
       start_period: 90s
       retries: 10
 
+  # make gen: the api image with write access to the checkout. A -v flag on the
+  # command line does not replace the read-only mount of api.
+  gen:
+    extends:
+      service: api
+    profiles: ["tools"]
+    command: go generate ./...
+    volumes:
+      - .:/app:rw
+
   web:
     profiles: ["web"]
     image: busybox:1.37

@@ -7,7 +7,7 @@ test:
 	docker compose run --rm --no-deps api go test ./...
 
 gen:
-	docker compose run --rm --no-deps -v .:/app:rw api go generate ./...
+	docker compose run --rm --no-deps gen
 
 migrate:
 ifneq ($(wildcard migrations/*.sql),)
