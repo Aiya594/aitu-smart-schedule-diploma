@@ -127,8 +127,8 @@ With GNU Make installed, the following shortcuts run through Compose.
 |---|---|
 | `make up` | Start in the background and wait for both health checks |
 | `make test` | Run Go tests |
-| `make gen` | Run Go generators with write access to the checkout |
-| `make migrate` | Apply pending Goose SQL migrations or report an empty migrations directory |
+| `make gen` | Generate Go code in `internal/db` from `internal/db/queries/*.sql` with sqlc. CI fails if it is out of date |
+| `make migrate` | Apply pending Goose SQL migrations |
 
 ### Local Go toolchain
 
@@ -145,6 +145,9 @@ go run ./cmd/solverctl --help
 The build writes both executables to `bin/`. Start the API with
 `go run ./cmd/server` or `go run ./cmd/server api`. In another terminal, run
 `curl -i http://localhost:8080/healthz` to check for HTTP 200.
+The migration tests in `migrations/` start PostgreSQL 18 in Docker. Without
+Docker they are skipped locally, including under `make test`, but they always
+run in CI.
 The health check requires no database. Worker mode and `solverctl solve`
 are still placeholders.
 

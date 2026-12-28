@@ -1,0 +1,2 @@
+# sqlc copies query text into Go code, so line endings must be the same on every system.
+*.sql text eol=lf
