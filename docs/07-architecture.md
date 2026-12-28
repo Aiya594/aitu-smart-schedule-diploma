@@ -169,6 +169,8 @@ Attributes and database constraints of the key tables are in [04-data-model.draw
 
 The first migration is [00001_initial_schema.sql](../migrations/00001_initial_schema.sql). `TestNFR_COR_02_DatabaseConstraints` checks its constraints with raw SQL on PostgreSQL 18. Cohorts are stored as `groups`, `group_id` and `stream_groups`. Teacher options, the audit log, refresh tokens and idempotency keys are not in it yet; they come with the features that use them.
 
+Queries are written by hand in `internal/db/queries/*.sql`. sqlc checks them against the migrations and generates the typed Go functions in `internal/db` (`make gen`); CI fails when the generated code is out of date. Queries for rooms and groups exist, the others come with their features.
+
 ## 7. Deployment view
 
 | Service (Docker Compose) | Image / binary | Exposed | Notes |
