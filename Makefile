@@ -1,4 +1,4 @@
-.PHONY: up test gen migrate
+.PHONY: up test gen migrate seed
 
 up:
 	docker compose up -d --wait
@@ -16,3 +16,7 @@ ifneq ($(wildcard migrations/*.sql),)
 else
 	@echo No SQL migrations found in migrations/
 endif
+
+# make seed N=100 LOAD=35 SEED=1; add RESET=1 to delete existing data first.
+seed: migrate
+	docker compose run --rm api go run ./cmd/datagen -db -streams $(or $(N),100) -load $(or $(LOAD),35) -seed $(or $(SEED),1) $(if $(RESET),-reset)
