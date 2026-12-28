@@ -53,6 +53,7 @@ Each test name starts with the requirement id it checks (for example `TestFR_ENR
 |---|---|---|---|
 | ITC-2007 Track 3 | 21 public instances comp01-comp21 with the official validator | E2, E3; check of `solverctl` (FR-SCH-14) | Di Gaspero et al. (2007); LR §2.2 |
 | Synthetic scale series | 50, 100, 200 and 400 streams; room load 60%, 80% and 90%; generated with a fixed generator seed | E1, E3, E6 | Team's synthetic data generator (checkpoint 24.11.2026) |
+| AITU-like data | Structure of one real trimester (second year, 128 groups): groups, disciplines, room numbers, 6 days × 10 slots of 50 minutes, weekly hours, shared lectures. Teachers are numbers; group sizes, capacities, availability and preferences are invented | Source for the synthetic scale series and the demo | `internal/datagen/template.json`; `cmd/datagen`, `make seed N=100` |
 | R400 | 400 streams (about 1,200 sessions/week), 150 teachers, 120 rooms, 5,000 students, 80% room load | Reference instance for all performance targets | NFR-SCALE-01 |
 | Planted-conflict set | At least 10 instances, each made infeasible by one known conflict (teacher unavailability, room-type capacity, cohort overload, …); some small, some R400-size | E4; FR-SCH-06, FR-SCH-07, NFR-PERF-09 | Built from the synthetic generator by editing one constraint group |
 | Invalid-input set | Four data sets, one per precheck | FR-SCH-01 | Built by hand |
